@@ -1,0 +1,9 @@
+grep
+grep-gpu
+tests/bin/
+tests/grep-dataset/
+tests/results.csv
+tests/results.log
+tests/cpu.txt
+tests/gpu.txt
+tests/grep-dataset/*

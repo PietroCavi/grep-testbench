@@ -1,0 +1,1 @@
+echo "complete-pattern tests not implemented yet"

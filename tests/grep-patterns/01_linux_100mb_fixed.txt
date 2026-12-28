@@ -1,0 +1,23 @@
+EXPORT_SYMBOL
+EXPORT_SYMBOL_GPL
+static inline
+kmalloc
+kzalloc
+GFP_KERNEL
+spin_lock_irqsave
+copy_from_user
+struct net_device
+MODULE_LICENSE
+#include <linux/module.h>
+#include <linux/kernel.h>
+TODO
+FIXME
+BUG_ON
+printk
+dev_err
+mutex_lock
+return -EINVAL;
+return -ENOMEM;
+SPDX-License-Identifier: GPL-2.0
+This program is free software
+nonexistent_symbol_xyz_12345

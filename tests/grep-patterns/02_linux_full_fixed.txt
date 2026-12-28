@@ -1,0 +1,33 @@
+Signed-off-by:
+Reviewed-by:
+Documentation/
+EXPORT_SYMBOL_GPL
+static inline
+kmalloc
+GFP_KERNEL
+spin_lock_irqsave
+copy_from_user
+struct net_device
+MODULE_LICENSE
+BUG_ON
+WARN_ON
+printk
+dev_err
+CONFIG_PM
+CONFIG_SMP
+CONFIG_X86_64
+depends on
+tristate
+.globl
+__init
+__exit
+unsigned long
+rcu_read_lock
+list_for_each_entry
+container_of
+#ifdef CONFIG_
+SPDX-License-Identifier: GPL-2.0
+SPDX-License-Identifier: GPL-2.0-only
+Copyright (C)
+Linus Torvalds
+this_symbol_does_not_exist_anywhere
