@@ -7,3 +7,4 @@ tests/results.log
 tests/cpu.txt
 tests/gpu.txt
 tests/grep-dataset/*
+*.log

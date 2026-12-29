@@ -20,6 +20,7 @@ TEST_FILES=(
   "grep-dataset/wiki_slices/wiki_8M.xml"
   "grep-dataset/wiki_slices/wiki_16M.xml"
   "grep-dataset/wiki_slices/wiki_32M.xml"
+  "grep-dataset/wiki_slices/wiki_64M.xml"
   "grep-dataset/wiki_slices/wiki_128M.xml"
   "grep-dataset/wiki_slices/wiki_256M.xml"
   "grep-dataset/wiki_slices/wiki_512M.xml"
@@ -59,11 +60,13 @@ PATTERN_FILES=(
   "grep-patterns/07_wiki_slices_fixed.txt"
   "grep-patterns/07_wiki_slices_fixed.txt"
   "grep-patterns/07_wiki_slices_fixed.txt"
+  "grep-patterns/07_wiki_slices_fixed.txt"
 )
 
 SPECIAL_FLAGS=(
   "-r"
   "-r"
+  ""
   ""
   ""
   ""
@@ -128,6 +131,9 @@ for i in "${!TEST_FILES[@]}"; do
   pat_file="${PATTERN_FILES[$i]}"
   extra_flag="${SPECIAL_FLAGS[$i]}"
   file_label="$(basename "$test_file")"
+ 
+  # to warm the RAM up
+  $GREP_BIN $extra_flag "fica" "$test_file" | cat > /dev/null
 
   # 1. Each pattern in pattern file individually
   while IFS= read -r pat || [[ -n "$pat" ]]; do

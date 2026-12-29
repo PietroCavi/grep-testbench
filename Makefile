@@ -3,11 +3,11 @@ SHELL := /bin/bash
 
 setup:
 	mkdir -p tests/bin && \
-	cd grep && make -j$$(nproc) && \
+	cd grep && make clean && make -j16 && \
 	cd .. && cp grep/src/grep tests/bin/grep && \
-	cd grep-gpu && make -j$$(nproc) && \
+	cd grep-gpu && make clean && make -j16 && \
 	cd .. && cp grep-gpu/src/grep tests/bin/grep-gpu && \
-	rm -f tests/results.log tests/cpu.txt tests/gpu.txt
+	rm -f tests/results.log tests/cpu.txt tests/gpu.txt tests/results.csv
 
 fast-fixed: setup
 	cd tests && \
@@ -37,4 +37,4 @@ all-tests: setup fast-fixed complete-fixed fast-pattern complete-pattern
 	echo "All tests were ran" | tee -a tests/results.log
 
 clean:
-	rm -rf tests/bin tests/results.log tests/cpu.txt tests/gpu.txt
+	rm -rf tests/bin tests/results.log tests/cpu.txt tests/gpu.txt tests/results.csv
