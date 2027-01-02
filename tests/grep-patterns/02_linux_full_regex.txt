@@ -1,22 +1,22 @@
-CONFIG_[A-Z0-9_]+
-(kmalloc|kzalloc|kcalloc|krealloc|kvmalloc)\(
-^#include <(linux|asm|net|drm|sound|uapi)/[a-z0-9_/-]+\.h>
-EXPORT_SYMBOL(_GPL|_NS)?\(
-(TODO|FIXME|XXX|HACK)
-0x[0-9a-fA-F]{8,16}
-(spin|mutex|read|write|rcu_read)_(un)?lock[a-z_]*\(
-SPDX-License-Identifier: [A-Za-z0-9.+() -]+
-^Signed-off-by: [A-Za-z .'-]+ <[^>]+>
-^(depends on|select|imply) [A-Z0-9_ &|!()]+$
-^config [A-Z0-9_]+$
-^[ 	]*(mov|lea|push|pop|call|jmp|xor|add|sub)[lqwb]?[ 	]+
-\.(globl|section|align|type|size)[ 	]+[A-Za-z0-9_.,@ ]+
-[a-z_]+_(init|exit|probe|remove|suspend|resume)\(
-(dev|pr)_(err|warn|info|dbg|notice)\(
-struct [a-z_]+_ops [a-z_]+ = \{
-(u8|u16|u32|u64|s32|s64|__le16|__le32|__be16|__be32) [a-z_]+(\[[A-Z0-9_]*\])?;
-[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}
-Documentation/[A-Za-z0-9_/.-]+\.(rst|txt|yaml)
-Linux version [0-9]+\.[0-9]+(\.[0-9]+)?
-(GPL|MIT|BSD|Apache)-?[0-9.]*(-only|-or-later)?
-zzq[a-z_]*\(
+CONFIG_[A-Z0-9_]\+
+\(kmalloc\|kzalloc\|kcalloc\|krealloc\|kvmalloc\)(
+^#include <\(linux\|asm\|net\|drm\|sound\|uapi\)/[a-z0-9_/-]\+\.h>
+EXPORT_SYMBOL\(_GPL\|_NS\)\?(
+\(TODO\|FIXME\|XXX\|HACK\)
+0x[0-9a-fA-F]\{8,16\}
+\(spin\|mutex\|read\|write\|rcu_read\)_\(un\)\?lock[a-z_]*(
+SPDX-License-Identifier: [A-Za-z0-9.+() -]\+
+^Signed-off-by: [A-Za-z .'-]\+ <[^>]\+>
+^\(depends on\|select\|imply\) [A-Z0-9_ &|!()]\+$
+^config [A-Z0-9_]\+$
+^[ 	]*\(mov\|lea\|push\|pop\|call\|jmp\|xor\|add\|sub\)[lqwb]\?[ 	]\+
+\.\(globl\|section\|align\|type\|size\)[ 	]\+[A-Za-z0-9_.,@ ]\+
+[a-z_]\+_\(init\|exit\|probe\|remove\|suspend\|resume\)(
+\(dev\|pr\)_\(err\|warn\|info\|dbg\|notice\)(
+struct [a-z_]\+_ops [a-z_]\+ = {
+\(u8\|u16\|u32\|u64\|s32\|s64\|__le16\|__le32\|__be16\|__be32\) [a-z_]\+\(\[[A-Z0-9_]*\]\)\?;
+[A-Za-z0-9._%+-]\+@[A-Za-z0-9.-]\+\.[a-z]\{2,\}
+Documentation/[A-Za-z0-9_/.-]\+\.\(rst\|txt\|yaml\)
+Linux version [0-9]\+\.[0-9]\+\(\.[0-9]\+\)\?
+\(GPL\|MIT\|BSD\|Apache\)-\?[0-9.]*\(-only\|-or-later\)\?
+zzq[a-z_]*(

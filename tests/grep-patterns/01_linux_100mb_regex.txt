@@ -1,18 +1,18 @@
-(kmalloc|kzalloc|kcalloc|krealloc)\(
-^#include <linux/[a-z0-9_/-]+\.h>
-EXPORT_SYMBOL(_GPL)?\(
-(TODO|FIXME|XXX|HACK)
-0x[0-9a-fA-F]{8}
-(spin|mutex|read|write)_(un)?lock[a-z_]*\(
-SPDX-License-Identifier: (GPL|MIT|BSD)[-A-Za-z0-9. ]*
-if \(.*\) *\{$
-[a-z_]+_probe\(
-struct [a-z_]+ \*[a-z_]+ = 
-return -E[A-Z]+;
-(dev|pr)_(err|warn|info|dbg)\(
-#define [A-Z][A-Z0-9_]+[ 	]+\(?0x[0-9a-fA-F]+
-(u8|u16|u32|u64|__le32|__be32) [a-z_]+;
-MODULE_(AUTHOR|DESCRIPTION|LICENSE)\("[^"]*"\)
-for \([a-z_]+ = 0; [a-z_]+ < [A-Za-z_0-9]+; [a-z_]+\+\+\)
-[A-Za-z0-9._-]+@[A-Za-z0-9.-]+\.[a-z]{2,}
-zzq[a-z_]*\(
+\(kmalloc\|kzalloc\|kcalloc\|krealloc\)(
+^#include <linux/[a-z0-9_/-]\+\.h>
+EXPORT_SYMBOL\(_GPL\)\?(
+\(TODO\|FIXME\|XXX\|HACK\)
+0x[0-9a-fA-F]\{8\}
+\(spin\|mutex\|read\|write\)_\(un\)\?lock[a-z_]*(
+SPDX-License-Identifier: \(GPL\|MIT\|BSD\)[-A-Za-z0-9. ]*
+if (.*) *{$
+[a-z_]\+_probe(
+struct [a-z_]\+ \*[a-z_]\+ =
+return -E[A-Z]\+;
+\(dev\|pr\)_\(err\|warn\|info\|dbg\)(
+#define [A-Z][A-Z0-9_]\+[ 	]\+(\?0x[0-9a-fA-F]\+
+\(u8\|u16\|u32\|u64\|__le32\|__be32\) [a-z_]\+;
+MODULE_\(AUTHOR\|DESCRIPTION\|LICENSE\)("[^"]*")
+for ([a-z_]\+ = 0; [a-z_]\+ < [A-Za-z_0-9]\+; [a-z_]\+++)
+[A-Za-z0-9._-]\+@[A-Za-z0-9.-]\+\.[a-z]\{2,\}
+zzq[a-z_]*(
